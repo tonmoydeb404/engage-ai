@@ -1,16 +1,15 @@
 import { createButton, injectCSS, waitForElement } from "../utils/dom";
+import { enhanceText } from "../utils/features";
 
 function injectButton(commentBox: Element) {
   const footer = commentBox.querySelector("#footer");
   const input = commentBox.querySelector("#contenteditable-root");
 
-  console.log({ footer, input });
-
   if (!footer || !input) return;
   if (footer.querySelector(".engage-ai_btn")) return;
 
   const btn = createButton(() => {
-    input.innerHTML = "hello world";
+    enhanceText(input);
   });
 
   footer.insertBefore(btn, footer.children[1]);

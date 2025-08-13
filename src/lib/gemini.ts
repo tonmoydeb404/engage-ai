@@ -49,7 +49,7 @@ export class GeminiAPI {
 
   async generateContent(
     prompt: string,
-    model: string = "gemini-pro",
+    model: string = "gemini-2.5-flash",
     options?: {
       temperature?: number;
       maxOutputTokens?: number;
@@ -79,16 +79,14 @@ export class GeminiAPI {
     }
 
     try {
-      const response = await fetch(
-        `${this.baseUrl}/${model}:generateContent?key=${this.apiKey}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(request),
-        }
-      );
+      const response = await fetch(`${this.baseUrl}/${model}:generateContent`, {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": this.apiKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(request),
+      });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
@@ -158,10 +156,11 @@ export class GeminiAPI {
 
     try {
       const response = await fetch(
-        `${this.baseUrl}/${model}:streamGenerateContent?key=${this.apiKey}`,
+        `${this.baseUrl}/${model}:streamGenerateContent`,
         {
           method: "POST",
           headers: {
+            "x-goog-api-key": this.apiKey,
             "Content-Type": "application/json",
           },
           body: JSON.stringify(request),
