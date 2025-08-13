@@ -2,9 +2,10 @@ import { createGeminiClient } from "@/lib/gemini";
 import { createEnhancePrompt } from "@/lib/prompt";
 import { apiKeyStorage } from "@/lib/storage";
 
-export async function enhanceText(input: Element) {
+export async function enhanceText(input: Element, button: HTMLButtonElement) {
   const userInput = input.textContent;
   const apiKey = await apiKeyStorage.getApiKey();
+  button.dataset.state = "loading";
 
   if (!apiKey) {
     throw new Error("API key not found. Please set your Gemini API key first.");
@@ -28,5 +29,7 @@ export async function enhanceText(input: Element) {
         error instanceof Error ? error.message : "Unknown error"
       }`
     );
+  } finally {
+    button.dataset.state = "idle";
   }
 }

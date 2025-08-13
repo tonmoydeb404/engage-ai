@@ -8,8 +8,8 @@ function injectButton(commentBox: Element) {
   if (!footer || !input) return;
   if (footer.querySelector(".engage-ai_btn")) return;
 
-  const btn = createButton(() => {
-    enhanceText(input);
+  const btn = createButton((event) => {
+    enhanceText(input, event.target as HTMLButtonElement);
   });
 
   footer.insertBefore(btn, footer.children[1]);
