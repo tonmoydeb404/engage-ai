@@ -2,11 +2,15 @@ import { createButton, injectCSS, waitForElement } from "../utils/dom";
 
 function injectButton(commentBox: Element) {
   const footer = commentBox.querySelector("#footer");
-  if (!footer) return;
+  const input = commentBox.querySelector("#contenteditable-root");
+
+  console.log({ footer, input });
+
+  if (!footer || !input) return;
   if (footer.querySelector(".engage-ai_btn")) return;
 
   const btn = createButton(() => {
-    alert("YouTube button clicked!");
+    input.innerHTML = "hello world";
   });
 
   footer.insertBefore(btn, footer.children[1]);
