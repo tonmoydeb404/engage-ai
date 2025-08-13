@@ -41,6 +41,7 @@ interface GeminiResponse {
 
 export class GeminiAPI {
   private apiKey: string;
+  private model = "gemini-2.5-flash";
   private baseUrl = "https://generativelanguage.googleapis.com/v1beta/models";
 
   constructor(apiKey: string) {
@@ -49,7 +50,6 @@ export class GeminiAPI {
 
   async generateContent(
     prompt: string,
-    model: string = "gemini-2.5-flash",
     options?: {
       temperature?: number;
       maxOutputTokens?: number;
@@ -79,14 +79,17 @@ export class GeminiAPI {
     }
 
     try {
-      const response = await fetch(`${this.baseUrl}/${model}:generateContent`, {
-        method: "POST",
-        headers: {
-          "x-goog-api-key": this.apiKey,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(request),
-      });
+      const response = await fetch(
+        `${this.baseUrl}/${this.model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": this.apiKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(request),
+        }
+      );
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
@@ -124,7 +127,6 @@ export class GeminiAPI {
 
   async streamContent(
     prompt: string,
-    model: string = "gemini-pro",
     onChunk: (chunk: string) => void,
     options?: {
       temperature?: number;
@@ -156,7 +158,7 @@ export class GeminiAPI {
 
     try {
       const response = await fetch(
-        `${this.baseUrl}/${model}:streamGenerateContent`,
+        `${this.baseUrl}/${this.model}:streamGenerateContent?alt=sse`,
         {
           method: "POST",
           headers: {

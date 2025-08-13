@@ -14,8 +14,14 @@ export async function enhanceText(input: Element) {
   const prompt = createEnhancePrompt(userInput);
 
   try {
-    const enhancedText = await geminiClient.generateContent(prompt);
-    input.innerHTML = enhancedText;
+    let isFirstChunk = true;
+    await geminiClient.streamContent(prompt, (chunk: string) => {
+      if (isFirstChunk) {
+        input.innerHTML = "";
+        isFirstChunk = false;
+      }
+      input.innerHTML += chunk;
+    });
   } catch (error) {
     throw new Error(
       `Failed to enhance text: ${
